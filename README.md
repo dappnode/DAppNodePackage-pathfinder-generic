@@ -90,6 +90,10 @@ curl -X POST \
   - `RUST_LOG`: Logging level
   - `PATHFINDER_DB_DIR`: Database directory
 
+### Node status report
+
+The package reports Pathfinder's sync status (snapshot download and extraction, blocks left to the head, synced, and the latest block verified on Ethereum) through its Docker healthcheck, which the DAppNode dashboard reads to show the node's status. The healthcheck script is [`pathfinder/node-status.sh`](pathfinder/node-status.sh), installed in the image as `/usr/local/bin/node-status`; it uses the shared helpers from `dappnode/staker-package-scripts`. Its test is [`test/node_status_test.sh`](test/node_status_test.sh): run `sh test/node_status_test.sh` with a clone of `staker-package-scripts` next to this repository, or point `NODE_STATUS_TOOLS` at its `scripts/node_status_tools.sh`.
+
 ### Storage Requirements
 
 - **Initial Sync**: ~50GB+ (varies by network and state size)
