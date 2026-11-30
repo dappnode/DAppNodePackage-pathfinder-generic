@@ -17,5 +17,11 @@
       "description": "WebSocket RPC endpoint for StarkNet Sepolia",
       "port": 6061
     }
-  ]
+  ],
+  "nodes": {
+    "pathfinder": {
+      "network": "starknet-sepolia",
+      "requires": [{ "network": "sepolia", "role": "execution" }]
+    }
+  }
 }

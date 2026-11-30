@@ -17,5 +17,11 @@ services:
       PATHFINDER_MONITOR_ADDRESS: 0.0.0.0:9547
     volumes:
       - pathfinder-data:/usr/share/pathfinder/data
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/node-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 volumes:
   pathfinder-data: {}

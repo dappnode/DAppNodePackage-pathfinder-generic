@@ -12,5 +12,11 @@
       "description": "JSON RPC endpoint for Pathfinder",
       "port": 9555
     }
-  ]
+  ],
+  "nodes": {
+    "pathfinder": {
+      "network": "starknet",
+      "requires": [{ "network": "mainnet", "role": "execution" }]
+    }
+  }
 }

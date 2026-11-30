@@ -21,5 +21,12 @@
     "type": "git",
     "url": "https://github.com/dappnode/DAppNodePackage-pathfinder-generic"
   },
-  "license": "GPL-3.0"
+  "license": "GPL-3.0",
+  "nodes": {
+    "pathfinder": {
+      "role": "node",
+      "probe": { "kind": "status-report", "maxHeadAgeSeconds": 300 },
+      "report": "healthcheck"
+    }
+  }
 }
